@@ -230,7 +230,8 @@ SLOT="0"
 KEYWORDS="~amd64"
 IUSE="pulseaudio"
 
-RDEPEND="media-libs/libyuv:=
+RDEPEND="
+	media-libs/libyuv:=
 	media-libs/opus
 	media-libs/x264:=
 	x11-libs/libX11
@@ -256,6 +257,6 @@ src_prepare() {
 }
 
 src_configure() {
-	local myfeatures=($(usev pulseaudio))
+	local myfeatures=( $(usev pulseaudio) )
 	cargo_src_configure
 }
