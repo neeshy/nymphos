@@ -16,7 +16,8 @@
 
 const char *progname;
 
-void die(int e, const char *fmt, ...) {
+void die(int e, const char *fmt, ...)
+{
   va_list ap;
   va_start(ap, fmt);
   vfprintf(stderr, fmt, ap);
@@ -28,7 +29,8 @@ void die(int e, const char *fmt, ...) {
   _exit(e);
 }
 
-void diesys(int e, const char *fmt, ...) {
+void diesys(int e, const char *fmt, ...)
+{
   int err = errno;
 
   va_list ap;
@@ -44,7 +46,8 @@ void diesys(int e, const char *fmt, ...) {
 
 void usage(void) { die(1, "usage: %s " USAGE, progname); }
 
-int utmp_logout(const char *line) {
+int utmp_logout(const char *line)
+{
   int fd;
   size_t len;
   struct utmp ut;
@@ -75,7 +78,8 @@ int utmp_logout(const char *line) {
   return ok;
 }
 
-int wtmp_logout(const char *line) {
+int wtmp_logout(const char *line)
+{
   int fd;
   int len;
   struct stat st;
@@ -109,7 +113,8 @@ int wtmp_logout(const char *line) {
   return 1;
 }
 
-int main(int argc, char *const *argv) {
+int main(int argc, char *const *argv)
+{
   int opt;
   int wtmp = 0;
 
