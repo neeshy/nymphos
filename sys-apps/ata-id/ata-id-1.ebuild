@@ -16,7 +16,7 @@ KEYWORDS="~amd64"
 DEPEND="sys-kernel/linux-headers"
 
 src_compile() {
-	"$(tc-getCC)" "${FILESDIR}/${PN}.c" -o "${PN}" || die "build failed"
+	"$(tc-getCC)" ${CFLAGS} ${CPPFLAGS} ${LDFLAGS} "${FILESDIR}/${PN}.c" -o "${PN}" || die "build failed"
 }
 
 src_install() {
