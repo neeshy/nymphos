@@ -11,12 +11,18 @@ EGIT_REPO_URI="${HOMEPAGE}.git"
 
 LICENSE="CC0-1.0"
 SLOT="0"
+IUSE="+sysv-utils"
 
 RDEPEND="
 	sys-apps/seedrng
 	sys-apps/util-linux[tty-helpers]
 	sys-process/runit
-	!sys-apps/sysvinit"
+	sysv-utils? (
+		!sys-apps/openrc[sysv-utils(-)]
+		!sys-apps/s6-linux-init[sysv-utils(-)]
+		!sys-apps/systemd[sysv-utils(+)]
+		!sys-apps/sysvinit
+	)"
 
 src_compile() {
 	:
@@ -24,5 +30,10 @@ src_compile() {
 
 src_install() {
 	emake DESTDIR="${D}" PREFIX="${EPREFIX}/usr" install
-	dosym runit-init /sbin/init
+
+	if use sysv-utils; then
+		dosym runit-init /sbin/init
+	else
+		rm "${ED}"/usr/sbin/{halt,poweroff,reboot} || die
+	fi
 }
