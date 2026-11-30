@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit shell-completion
+inherit flag-o-matic shell-completion
 
 DESCRIPTION="Tiny but flexible init system and process supervisor"
 HOMEPAGE="https://git.vuxu.org/nitro"
@@ -17,6 +17,11 @@ fi
 
 LICENSE="0BSD"
 SLOT="0"
+IUSE="static"
+
+src_configure() {
+	use static && append-ldflags -static
+}
 
 src_install() {
 	into /
