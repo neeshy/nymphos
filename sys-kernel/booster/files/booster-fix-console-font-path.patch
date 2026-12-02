@@ -1,11 +1,11 @@
 --- a/generator/console.go
 +++ b/generator/console.go
-@@ -14,7 +14,7 @@
- )
- 
- // path to console fonts, adjust it to your distro (e.g. Fedora uses /usr/lib/kbd/consolefonts path for it)
--var consolefontsDir = "/usr/share/kbd/consolefonts/"
-+var consolefontsDir = "/usr/share/consolefonts/"
- 
- func (img *Image) enableVirtualConsole(vConsolePath, localePath string) (*VirtualConsole, error) {
- 	debug("enabling virtual console")
+@@ -17,7 +17,7 @@
+ // /usr/share/kbd; Fedora/RHEL use /usr/lib/kbd. Probe at startup so the generator
+ // works on any distro without configuration.
+ var kbdBaseDir = func() string {
+-	for _, d := range []string{"/usr/share/kbd", "/usr/lib/kbd"} {
++	for _, d := range []string{"/usr/share/kbd", "/usr/lib/kbd", "/usr/share", "/usr/lib"} {
+ 		if _, err := os.Stat(filepath.Join(d, "consolefonts")); err == nil {
+ 			return d
+ 		}
