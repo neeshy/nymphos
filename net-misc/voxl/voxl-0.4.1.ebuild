@@ -249,7 +249,7 @@ src_prepare() {
     local my_esbuild
     if my_esbuild=$(best_version dev-util/esbuild); then
 		my_esbuild="${my_esbuild#dev-util/}"
-		my_esbuild="${my_esbuild%-r*}"
+		my_esbuild="${my_esbuild/%-r[0-9]*}"
 		export ESBUILD="${EPREFIX}/usr/bin/${my_esbuild}"
 	else
         die esbuild
