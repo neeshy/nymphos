@@ -5,7 +5,7 @@ EAPI=8
 
 inherit font
 
-DESCRIPTION="GNU Unifont - a Pan-Unicode X11 bitmap iso10646 font"
+DESCRIPTION="Unicode bitmap font with full Basic Multilingual Plane coverage"
 HOMEPAGE="https://unifoundry.com/"
 SRC_URI="mirror://gnu/${PN}/${P}/${P}.tar.gz"
 
@@ -21,8 +21,10 @@ BDEPEND="
 	)"
 
 src_compile() {
-	gzip -d <"font/precompiled/${P}.pcf.gz" >"${P}.pcf"
-	use bold && gzip -d <"font/precompiled/${P}.bdf.gz" | mkbold | bdftopcf >"${PN}-bold.pcf"
+	gzip -d <"font/precompiled/${P}.pcf.gz" >"${P}.pcf" || die
+	if use bold; then
+		gzip -d <"font/precompiled/${P}.bdf.gz" | mkbold | bdftopcf >"${PN}-bold.pcf" || die
+	fi
 }
 
 src_install() {
