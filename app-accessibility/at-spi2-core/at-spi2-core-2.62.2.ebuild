@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit gnome.org meson-multilib python-r1 systemd virtualx xdg
 
@@ -59,9 +59,11 @@ BDEPEND="
 
 PATCHES=( "${FILESDIR}/${PN}-atk-only-deps.patch" )
 
-multilib_src_configure() {
+pkg_setup() {
 	python_setup
+}
 
+multilib_src_configure() {
 	local emesonargs=(
 		-Ddefault_bus=$(usex dbus-broker dbus-broker dbus-daemon)
 		$(meson_use systemd use_systemd)
@@ -85,6 +87,9 @@ multilib_src_test() {
 
 multilib_src_install_all() {
 	einstalldocs
+	python_moduleinto gi/overrides/
+	python_foreach_impl python_domodule python/Atspi.py
+
 	python_optimize
 
 	if use gtk-doc; then
