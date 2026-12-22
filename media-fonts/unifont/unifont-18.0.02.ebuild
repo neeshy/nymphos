@@ -21,16 +21,15 @@ BDEPEND="
 	)"
 
 src_compile() {
-	gzip -d <"font/precompiled/${P}.pcf.gz" >"${P}.pcf" || die
 	if use bold; then
-		gzip -d <"font/precompiled/${P}.bdf.gz" | mkbold | bdftopcf >"${PN}-bold.pcf" || die
+		gzip -d <"font/precompiled/${P}.bdf.gz" | mkbold | bdftopcf | gzip -c >"${PN}-bold.pcf.gz" || die
 	fi
 }
 
 src_install() {
 	insinto "${FONTDIR}"
-	newins "${P}.pcf" "${PN}.pcf"
-	use bold && doins "${PN}-bold.pcf"
+	newins "font/precompiled/${P}.pcf.gz" "${PN}.pcf.gz"
+	use bold && doins "${PN}-bold.pcf.gz"
 
 	font_xfont_config
 	font_fontconfig
